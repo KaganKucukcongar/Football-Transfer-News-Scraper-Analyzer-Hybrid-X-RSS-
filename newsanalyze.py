@@ -694,12 +694,14 @@ EVALUATION RULES:
 
 OUTPUT SCHEMA - STRICTLY VALID UNADORNED JSON ONLY. DO NOT INCLUDE MARKDOWN BLOCKS OR DISCOVERY VERBIAGE:
 {{
-  "oyuncu_adi": "string",
-  "mevcut_kulup": "string",
-  "ilgilenen_kulupler": "string",
-  "guncel_durum": "string",
-  "skor": integer (0-100),
-  "kaynak_degerlendirmesi": "string"
+ 
+  "player_name": "string",
+  "current_club": "string",
+  "interested_clubs": "string",
+  "current_status": "string",
+  "score": "integer (0-100)",
+  "source_evaluation": "string"
+
 }}
 """
 
@@ -718,12 +720,12 @@ def analyze_transfer_news(
 
     if not news_list and not (tm_info and tm_info.found):
         return {
-            "oyuncu_adi": player_name,
-            "mevcut_kulup": "Unknown",
-            "ilgilenen_kulupler": "Unknown",
-            "guncel_durum": "No contextual data discovered for this asset across available tracking metrics.",
-            "skor": 0,
-            "kaynak_degerlendirmesi": "Source parameters empty.",
+                "player_name": player_name,
+                "current_club": "Unknown",
+                "interested_clubs": "Unknown",
+                "current_status": "No contextual data discovered for this asset across available tracking metrics.",
+                "score": 0,
+                "source_evaluation": "Source parameters empty.",
         }
 
     news_block = "\n\n".join(
@@ -809,12 +811,12 @@ def run_transfer_report(player_name: str, limit: int = 20, hours_back: int = 336
 
 def _format_report_markdown(report: dict) -> str:
     return (
-        f"### 👤 {report.get('oyuncu_adi', '')}\n"
-        f"- **Current Club:** {report.get('mevcut_kulup', '')}\n"
-        f"- **Interested Clubs:** {report.get('ilgilenen_kulupler', '')}\n"
-        f"- **Transfer Status:** {report.get('guncel_durum', '')}\n"
-        f"- **Confidence Score:** `%{report.get('skor', 0)}` (Accuracy Metric)\n"
-        f"- **Source Verification Assessment:** {report.get('kaynak_degerlendirmesi', '')}\n"
+                f"### {report.get('player_name', '')}\n"
+                f"- **Current Club:** {report.get('current_club', '')}\n"
+                f"- **Interested Clubs:** {report.get('interested_clubs', '')}\n"
+                f"- **Transfer Status:** {report.get('current_status', '')}\n"
+                f"- **Confidence Score:** `%{report.get('score', 0)}` (Accuracy Metric)\n"
+                f"- **Source Verification Assessment:** {report.get('source_evaluation', '')}\n"
     )
 
 
@@ -840,12 +842,12 @@ def run_batch_reports(
         except Exception as e:
             logger.error(f"[{i}/{total}] Exception raised for entity '{name}': {e}")
             report = {
-                "oyuncu_adi": name,
-                "mevcut_kulup": "ERROR",
-                "ilgilenen_kulupler": "ERROR",
-                "guncel_durum": f"Pipeline failure exception: {e}",
-                "skor": 0,
-                "kaynak_degerlendirmesi": "ERROR",
+                        "player_name": name,
+                        "current_club": "ERROR",
+                        "interested_clubs": "ERROR",
+                        "current_status": f"Pipeline failure exception: {e}",
+                        "score": 0,
+                        "source_evaluation": "ERROR",
             }
 
         reports.append(report)
@@ -887,13 +889,13 @@ def export_to_excel(reports: List[dict], output_path: str) -> None:
     red_fill = PatternFill(start_color="FFC7CE", end_color="FFC7CE", fill_type="solid")
 
     for report in reports:
-        row = [
-            report.get("oyuncu_adi", ""),
-            report.get("mevcut_kulup", ""),
-            report.get("ilgilenen_kulupler", ""),
-            report.get("guncel_durum", ""),
-            report.get("skor", 0),
-            report.get("kaynak_degerlendirmesi", ""),
+        row = [    
+                report.get("player_name", ""),
+                report.get("current_club", ""),
+                report.get("interested_clubs", ""),
+                report.get("current_status", ""),
+                report.get("score", 0),
+                report.get("source_evaluation", ""),
         ]
         ws.append(row)
 
