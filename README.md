@@ -32,24 +32,24 @@ pip install twikit ntscraper google-genai python-dotenv openpyxl feedparser requ
 Create a .env file in the root directory of the project and populate it with your respective keys and credentials (see .env.example for reference):
 
 
-## X / Twitter API Key (Highly Recommended)
-TWITTERAPI_IO_KEY=your_twitterapi_io_key_here
+####  X / Twitter API Key (Highly Recommended)
+  TWITTERAPI_IO_KEY=your_twitterapi_io_key_here
 
-## X Account Credentials (Used for twikit fallback layer)
-TWITTER_USERNAME=your_x_username
+#### X Account Credentials (Used for twikit fallback layer)
+  TWITTER_USERNAME=your_x_username
 
-TWITTER_EMAIL=your_x_email
+  TWITTER_EMAIL=your_x_email
 
-TWITTER_PASSWORD=your_x_password
+  TWITTER_PASSWORD=your_x_password
 
-TWIKIT_COOKIES_FILE=twikit_cookies.json
+  TWIKIT_COOKIES_FILE=twikit_cookies.json
 
-## Gemini AI Gateway Configuration
-GEMINI_API_KEY=your_gemini_api_key_here
-LLM_MODEL=gemini-2.5-flash
+#### Gemini AI Gateway Configuration
+  GEMINI_API_KEY=your_gemini_api_key_here
+  LLM_MODEL=gemini-2.5-flash
 
-## Local Repository Storage Path
-NEWS_ARCHIVE_FILE=news_archive.json
+#### Local Repository Storage Path
+  NEWS_ARCHIVE_FILE=news_archive.json
 
 # 💻 Usage Syntax
 
