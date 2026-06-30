@@ -48,15 +48,25 @@ LLM_MODEL=gemini-2.5-flash
 # Local Repository Storage Path
 NEWS_ARCHIVE_FILE=news_archive.json
 
-💻 Usage SyntaxThe execution engine adapts automatically based on your CLI arguments:1. Single Profile Analysis (Markdown Terminal Output)Queries active channels for a single target player and prints a structured overview to the console:Bashpython transfer_news_analyzer.py "Arda Güler" 20 14
-Syntax: python transfer_news_analyzer.py "[Player Name]" [tweet_limit] [days_back]2. Batch Processing via Comma-Separated Values (Excel Export)Bashpython transfer_news_analyzer.py --excel "Arda Güler, Kenan Yıldız" 20 output.xlsx 14
-3. Batch Processing via Text File Manifest (Excel Export)Ideal for scanning large watchlists. Create a .txt file containing one player name per line:Bashpython transfer_news_analyzer.py --excel players.txt 20 batch_report.xlsx 14
-📄 Output Schema ExampleThe LLM output engine enforces a structured, predictable format. When triggered via CLI, single profiles produce clean summaries, while batch executions generate an Excel sheet with row-level color coding (Green: High Confidence $\ge 70\%$, Yellow: Medium Speculation, Red: Low Reliability).JSON Payload Output StructureJSON{
-  "oyuncu_adi": "Arda Güler",
-  "mevcut_kulup": "Real Madrid",
-  "ilgilenen_kulupler": "Arsenal, Bayer Leverkusen, Fenerbahçe",
-  "guncel_durum": "Loan inquiries made by Premier League sides. Real Madrid intends to retain the player until pre-season evaluation.",
-  "skor": 85,
-  "kaynak_degerlendirmesi": "Tier 1 signals from Ornstein corroborate Arsenal's interest. Counter-claims from fan pages discounted."
+💻 Usage Syntax
+The execution engine adapts automatically based on your CLI arguments:
+1. Single Profile Analysis (Markdown Terminal Output)
+   Queries active channels for a single target player and prints a structured overview to the console:python transfer_news_analyzer.py "Arda Güler" 20 14
+Syntax: python transfer_news_analyzer.py "[Player Name]" [tweet_limit] [days_back]
+2. Batch Processing via Comma-Separated Values (Excel Export)
+   python transfer_news_analyzer.py --excel "Arda Güler, Kenan Yıldız" 20 output.xlsx 14
+4. Batch Processing via Text File Manifest (Excel Export)Ideal for scanning large watchlists.
+   Create a .txt file containing one player name per line:python transfer_news_analyzer.py --excel players.txt 20 batch_report.xlsx 14
+📄 Output Schema Example
+The LLM output engine enforces a structured, predictable format. When triggered via CLI, single profiles produce clean summaries, while batch executions generate an Excel sheet with row-level color coding (Green: High Confidence, Yellow: Medium Speculation, Red: Low Reliability).JSON Payload Output Structure
+{
+  "player_name": "Arda Güler",
+  "current_club": "Real Madrid",
+  "interested_clubs": "Arsenal, Bayer Leverkusen, Fenerbahçe",
+  "current_status": "Loan inquiries made by Premier League sides. Real Madrid intends to retain the player until pre-season evaluation.",
+  "score": 85,
+  "source_evaluation": "Tier 1 signals from Ornstein corroborate Arsenal's interest. Counter-claims from fan pages discounted."
 }
-⚠️ DisclaimerThis repository is developed strictly for educational, personal, and research purposes. Scraping public platforms without authorized access tokens may violate respective platform Terms of Service. Review regulatory and technical compliance requirements before deploying to any production or commercial frameworks.
+
+⚠️ Disclaimer
+This repository is developed strictly for educational, personal, and research purposes. Scraping public platforms without authorized access tokens may violate respective platform Terms of Service. Review regulatory and technical compliance requirements before deploying to any production or commercial frameworks.
