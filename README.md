@@ -47,3 +47,5 @@ LLM_MODEL=gemini-2.5-flash
 
 # Local Repository Storage Path
 NEWS_ARCHIVE_FILE=news_archive.json
+
+📊 Operational ArchitectureThe processing pipeline evaluates incoming data points using pre-vetted institutional reliability guidelines:Trust CategoryConfidence IndexRepresentative BenchmarksOperational DescriptionTier 190% - 100%Fabrizio Romano, David Ornstein, BBC Sport, Sky SportsMainstream networks & reporters with flawless track records.Tier 270% - 89%Mirror Sport, 90min, Daily Mail, Club Beat ReportersReliable regional channels; highly accurate but susceptible to premature claims.Tier 340% - 69%CaughtOffside, Fan Communities, AggregatorsUnverified second-hand summaries; highly vulnerable to pure gossip.Tier 50% - 39%Anonymous Profiles, Parody Accounts, Rumor PagesUntraceable origin markers; mostly fictional speculation.
